@@ -1,0 +1,33 @@
+notatka:
+
+zrobiłam 2 wersje, obie są na githubie, tutaj jest ta optymalna.
+
+Różnice między moją wersją optymalną, a wersją z odpowiedzi:
+sprawa w stylu czas contra miejsce, bo:
+
+u mnie:                                     w odpowiedzi:
+
+obie hash_mapy mają rozmiar                 obie hash_mapy mają rozmiar 26, bo używamy 26 znaków
+poszukiwanego stringa, czyli                (w sensie to są wszystkie możliwości, bo używamy tylko
+np rozmiar jest równy 3 (jest               lowercase letters), a więc używa więcej miejsca, jednak
+to rozmiar okna w sliding window)           jest to stosunkowo niewielka różnica w tym przypadku
+
+porównuję obie hash_mapy za każdym          przechowywana jest wartość matches, która tylko za pierwszym
+razem, przez co mam większą złożoność       razem wymusza porównanie całej tablicy. docelowo chcemy, aby
+czasową. za każdym razem przesunięciem      matches=26, bo wtedy wszystkich liter jest dokładnie taka sama
+okna o jeden, sprawdzam całość więc mam     ilość dla obu hash_map. następnie przy każdym przesunięciu okna
+złożoność O(n*m) gdzie m ma wielkość        porównujemy już nie całą mapę, a jedynie zmieniony element. 
+maksymalnie 26 w tym przypadku, a więc      przykładowo, gdy startujemy z 24 matchami, jedynymi różnicami w obu
+jest to maksymalnie O(n*26), gdzie n        hash_mapach jest litera 'c', która w docelowej mapie ma wartość 1,
+to oczywiście długość stringa s2            a w mapie prezentującej okno ma wartość 0, oraz 'd', której w docelowej
+                                            mapie ma wartość 0, a w mapie okna 1, po przesunięciu okna okazuje się
+                                            że usuwamy z okna literę'd', bo ona była na left (sprawdzamy w mapie docelowej
+                                            że przy literze 'd' nie było wcześniej matcha, przed usunięciem litery 'd'),
+                                            w związku z czym sprawdzamy jej wartość z wartością w mapie docelowej -> jest
+                                            już taka sama, więc matchy mamy już 25, teraz musimy dodać wartość z right, 
+                                            tam jest 'c' (sprawdzamy, że przy 'c' jak dotąd nie było matcha),
+                                            dodajemy jedno c do mapy okna, sprawdzamy wartość dla tej litery z mapą docelową 
+                                            i wiemy, że już matchy mamy 26, więc możemy zwrócić true;
+                                            mamy więc tutaj złożoność O(26+n)
+
+                        Tak więc w tym zadaniu oba rozwiązania możemy uznać za liniowe.

@@ -1,0 +1,50 @@
+Complexity Analysis - submission-12:
+
+Space complexity: O(2k), so O(k), where 'k' is number of unique characters in string 't'.
+
+Time complexity: O(2n+m+k+d), where:
+-> n -> string 's' length (we are traversing through string 's' with both pointers 'left' and 'right', that's why we have 2n not n)
+-> m -> string 't's length, because we are traversing through it to create hash map 't_map'
+-> k -> number of unique characters in string 't', because we are creating hash map 'window' - the copy of 't_map'
+-> d -> length of returned string (because we are creating it from the string 's' by using iterators pointing to beginning and end of the wanted substring)
+
+Because:
+'k' cannot be bigger than 'm' (because the number of unique characters cannot be bigger than the size of all the characters in the string)
+we have:
+O(2n+2m+d)
+'m' cannot be bigger than 'n' (because at the beginning of the solution we are using conditional statement that returns empty string as a result, if string 't' is longer than string 's')
+so:
+O(4n+d)
+'d' also cannot be bigger than 'n' (because a substring cannot be longer than the string itself)
+so we have:
+O(5n)
+which finally comes to:
+O(n)
+
+All, Assuming average-case O(1) time complexity for hash map operations
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Dla rozwiązania z pliku submission-12:
+
+złożoność miejsca to O(2k) czyli O(k), gdzie 'k' jest ilością unikalnych znaków w stringu 't'.
+
+złożoność czasu to O(2n+m+k+d), gdzie:
+-> n -> to długość stringa 's' (przechodzimy lewym i prawym pointerem, stąd ta dwójka), 
+-> m -> to długość stringa 't', bo przechodzimy przez niego, aby stworzyć 'mapę t_map', 
+-> k -> to ilość unikalnych znaków w stringu 't', ponieważ robimy kopię mapy 't_map' tworząc mapę 'window', 
+-> d -> to długość zwracanego stringa (bo go tworzymy na podstawie stringa 's' używając iteratora początku i końca)
+
+ale ponieważ:
+'k' jest maksymalnie równe 'm', bo unikalnych znaków będzie maksymalnie tyle co wszystkich znaków w danym stringu, 
+a więc:
+O(2n+2m+d)
+'m' jest maksymalnie równe 'n' (bo na początku kodu obsługujemy automatyczne zwracanie pustego stringa, jeśli 't' jest dłuższe od 's'), 
+a więc:
+O(4n+d)
+'d' również nie może być dłuższe niż 'n', 
+więc: 
+O(5n)
+czyli ostatecznie: O(n)
+
+Wszystko zakładając średnią złożoność operacji na hash mapie O(1)

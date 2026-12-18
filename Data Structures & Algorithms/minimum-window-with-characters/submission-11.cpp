@@ -2,8 +2,8 @@ class Solution {
 public:
 
     /*
-    bool CompareMaps(std::unordered_map<char, int> &window, std::unordered_map<char, int>&t_map){
-        for(auto e:t_map){
+    bool CompareMaps(std::unordered_map<char, int> &window, std::unordered_map<char, int>&t_map){        ->zrezygnowaliśmy z porównywania całych tablic za każdym razem
+        for(auto e:t_map){                                                                                 na rzecz pilnowania ilości matches między mapami
             if(window[e.first]<e.second)
                 return false;
         }
@@ -16,7 +16,7 @@ public:
         if(t.size()>s.size())
             return "";
         
-        //std::string substring="";
+        //std::string substring="";            ->już nie potrzebujemy, bo zrezygnowaliśmy z tworzenia substringa za każdym razem, gdy jakiś sensowny znajdziemy (ln.62, 78)
         bool found=false;
 
         std::unordered_map<char, int>window;
@@ -35,13 +35,13 @@ public:
         int right=0;
 
         while(right<s.size()){
-            //while(left<s.size()&&!window.contains(s[left])){
-            //    if(right==left)
-            //        right++;
+            //while(left<s.size()&&!window.contains(s[left])){            ->nie ma potrzeby szukać pierwszego sensownego left, skoro po znalezieniu odpowiedniego right
+            //    if(right==left)                                           (które będzie prawym końcem znalezionego okna), przechodzimy do kolejnej pętli,
+            //        right++;                                              która to okno próbuje maksymalnie zmniejszyć przesuwając left
             //    left++;
             //}
             //if(right>=s.size())
-            //    break;
+            //    break;                            
 
             if(window.contains(s[right])){
                 window[s[right]]++;
@@ -51,11 +51,14 @@ public:
     
             right++;
 
-            //while(CompareMaps(window,t_map)){
+            //while(CompareMaps(window,t_map)){        ->rozwiązanie z porównywaniem map przy każdym przesunięciu left jest zbyt kosztowne ->zamiana na kontrolowanie matches
             while(matches==t_map_size){
                     found=true;
                     if(right-left<substring_size){
-                        //substring=std::string(s.begin()+left, s.begin()+right);
+                        //substring=std::string(s.begin()+left, s.begin()+right);         ->to by działało, ale koszt jest na tyle duży, że większe inputy 
+                                                                                          //już mają time exeeded, więc zamiana z tworzenia substringa za każdym razem
+                                                                                          //na tworzenie go raz, na podstawie startu i jego długości - dopiero w momencie 
+                                                                                          //zwracania wyniku (ln.78)
                         substring_start=left;
                         substring_size=right-left;
                     }
@@ -65,8 +68,6 @@ public:
                         window[s[left]]--;
                     }
                     left++; 
-                    //if(left>right)
-                    //    right=left;
             }
         }
 
